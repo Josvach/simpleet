@@ -180,7 +180,7 @@ export default function NewClientScreen() {
           <LiquidButton
             label="Uložit klienta"
             onPress={handleSave}
-            colors={C.primary}
+            color={C.primary}
             size="lg"
             loading={saving}
             style={{ marginTop: 8, marginBottom: 40 }}

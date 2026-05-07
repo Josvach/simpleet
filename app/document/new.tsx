@@ -12,7 +12,7 @@ import {
 } from 'react-native';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
-import { LinearGradient } from 'expo-linear-gradient';
+
 import GradientBackground from '../../components/GradientBackground';
 import GlassCard from '../../components/GlassCard';
 import InputField from '../../components/InputField';
@@ -167,7 +167,7 @@ export default function NewDocumentScreen() {
   }
 
   const isReceipt = docType === 'receipt';
-  const gradColors = isReceipt ? C.accent : C.primary;
+  const gradColor = isReceipt ? C.receipt : C.primary;
 
   return (
     <GradientBackground>
@@ -192,11 +192,11 @@ export default function NewDocumentScreen() {
               onPress={() => setDocType(t)}
             >
               {docType === t ? (
-                <LinearGradient colors={gradColors} style={styles.typeBtnGrad}>
+                <View style={[styles.typeBtnGrad, { backgroundColor: isReceipt ? C.receipt : C.primary }]}>
                   <Text style={styles.typeBtnTextActive}>
                     {t === 'invoice' ? '📄 Faktura' : '🧾 Paragon'}
                   </Text>
-                </LinearGradient>
+                </View>
               ) : (
                 <Text style={styles.typeBtnText}>
                   {t === 'invoice' ? '📄 Faktura' : '🧾 Paragon'}
@@ -239,13 +239,13 @@ export default function NewDocumentScreen() {
                 onPress={lookupAres}
                 disabled={aresLoading}
               >
-                <LinearGradient colors={C.info} style={styles.aresBtnGrad}>
+                <View style={[styles.aresBtnGrad, { backgroundColor: C.info }]}>
                   {aresLoading ? (
                     <Text style={styles.aresBtnText}>...</Text>
                   ) : (
                     <Text style={styles.aresBtnText}>ARES</Text>
                   )}
-                </LinearGradient>
+                </View>
               </TouchableOpacity>
             </View>
             <InputField
@@ -329,7 +329,7 @@ export default function NewDocumentScreen() {
                       : 'qr-code-outline'
                   }
                   size={18}
-                  color={paymentMethod === pm ? C.primary[0] : C.textMuted}
+                  color={paymentMethod === pm ? C.primary : C.textMuted}
                 />
                 <Text style={[styles.pmText, paymentMethod === pm && styles.pmTextActive]}>
                   {PAYMENT_LABELS[pm]}
@@ -353,7 +353,7 @@ export default function NewDocumentScreen() {
                     onPress={() => setShowProductPicker(index)}
                     style={styles.itemActionBtn}
                   >
-                    <Ionicons name="grid-outline" size={16} color={C.primary[0]} />
+                    <Ionicons name="grid-outline" size={16} color={C.primary} />
                     <Text style={styles.itemActionText}>Katalog</Text>
                   </TouchableOpacity>
                   {items.length > 1 && (
@@ -361,7 +361,7 @@ export default function NewDocumentScreen() {
                       onPress={() => removeItem(index)}
                       style={styles.itemActionBtn}
                     >
-                      <Ionicons name="trash-outline" size={16} color={C.danger[0]} />
+                      <Ionicons name="trash-outline" size={16} color={C.danger} />
                     </TouchableOpacity>
                   )}
                 </View>
@@ -437,7 +437,7 @@ export default function NewDocumentScreen() {
           ))}
 
           <TouchableOpacity onPress={addNewItem} style={styles.addItemBtn}>
-            <Ionicons name="add-circle-outline" size={20} color={C.primary[0]} />
+            <Ionicons name="add-circle-outline" size={20} color={C.primary} />
             <Text style={styles.addItemText}>Přidat položku</Text>
           </TouchableOpacity>
 
@@ -478,7 +478,7 @@ export default function NewDocumentScreen() {
           <LiquidButton
             label={`Vytvořit ${isReceipt ? 'paragon' : 'fakturu'}`}
             onPress={handleSave}
-            colors={gradColors}
+            color={gradColor}
             size="lg"
             loading={saving}
             style={{ marginTop: 8, marginBottom: 16 }}
@@ -602,18 +602,18 @@ const styles = StyleSheet.create({
     borderRadius: C.radiusSm,
     borderWidth: 1,
     borderColor: C.border,
-    backgroundColor: C.card,
+    backgroundColor: C.bgCard,
     gap: 4,
   },
-  pmBtnActive: { borderColor: C.primary[0], backgroundColor: 'rgba(102,126,234,0.1)' },
+  pmBtnActive: { borderColor: C.primary, backgroundColor: 'rgba(37,99,235,0.1)' },
   pmText: { color: C.textMuted, fontSize: 11, fontWeight: '600', textAlign: 'center' },
-  pmTextActive: { color: C.primary[0] },
+  pmTextActive: { color: C.primary },
   itemCard: { marginBottom: 12 },
   itemHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 },
   itemNum: { color: C.textMuted, fontSize: 12, fontWeight: '700' },
   itemActions: { flexDirection: 'row', gap: 8 },
   itemActionBtn: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 8, paddingVertical: 4 },
-  itemActionText: { color: C.primary[0], fontSize: 12, fontWeight: '600' },
+  itemActionText: { color: C.primary, fontSize: 12, fontWeight: '600' },
   vatLabel: { color: C.textSec, fontSize: 12, fontWeight: '600', textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 8 },
   vatRow: { flexDirection: 'row', gap: 8, marginBottom: 12 },
   vatBtn: {
@@ -624,9 +624,9 @@ const styles = StyleSheet.create({
     borderColor: C.border,
     alignItems: 'center',
   },
-  vatBtnActive: { borderColor: C.primary[0], backgroundColor: 'rgba(102,126,234,0.15)' },
+  vatBtnActive: { borderColor: C.primary, backgroundColor: 'rgba(37,99,235,0.1)' },
   vatBtnText: { color: C.textMuted, fontSize: 13, fontWeight: '600' },
-  vatBtnTextActive: { color: C.primary[0] },
+  vatBtnTextActive: { color: C.primary },
   itemTotal: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -644,12 +644,12 @@ const styles = StyleSheet.create({
     gap: 8,
     paddingVertical: 14,
     borderWidth: 1,
-    borderColor: C.primary[0],
+    borderColor: C.primary,
     borderStyle: 'dashed',
     borderRadius: C.radius,
     marginBottom: 16,
   },
-  addItemText: { color: C.primary[0], fontSize: 15, fontWeight: '600' },
+  addItemText: { color: C.primary, fontSize: 15, fontWeight: '600' },
   summaryCard: { marginBottom: 16 },
   summaryTitle: { color: C.text, fontSize: 16, fontWeight: '700', marginBottom: 12 },
   summaryRow: { flexDirection: 'row', justifyContent: 'space-between', paddingVertical: 4 },
@@ -662,7 +662,7 @@ const styles = StyleSheet.create({
     paddingTop: 12,
   },
   summaryTotalLabel: { color: C.text, fontSize: 16, fontWeight: '700' },
-  summaryTotalValue: { color: C.primary[0], fontSize: 20, fontWeight: '800' },
+  summaryTotalValue: { color: C.primary, fontSize: 20, fontWeight: '800' },
   modalOverlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.6)', justifyContent: 'flex-end' },
   modalSheet: { maxHeight: '70%', borderTopLeftRadius: 24, borderTopRightRadius: 24, overflow: 'hidden' },
   modalHeader: {

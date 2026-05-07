@@ -1,55 +1,57 @@
 import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
-import { LinearGradient } from 'expo-linear-gradient';
+import { View, Text, StyleSheet, ViewStyle } from 'react-native';
 import { C } from './theme';
 
 interface Props {
   label: string;
   value: string;
   sub?: string;
-  colors?: [string, string];
-  icon?: string;
+  accent?: string;
+  style?: ViewStyle;
 }
 
-export default function StatCard({ label, value, sub, colors = C.primary }: Props) {
+export default function StatCard({ label, value, sub, accent = C.primary, style }: Props) {
   return (
-    <LinearGradient
-      colors={colors}
-      start={{ x: 0, y: 0 }}
-      end={{ x: 1, y: 1 }}
-      style={styles.card}
-    >
+    <View style={[styles.card, style]}>
+      <View style={[styles.dot, { backgroundColor: accent }]} />
       <Text style={styles.label}>{label}</Text>
-      <Text style={styles.value}>{value}</Text>
+      <Text style={[styles.value, { color: accent }]}>{value}</Text>
       {sub ? <Text style={styles.sub}>{sub}</Text> : null}
-    </LinearGradient>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   card: {
+    backgroundColor: C.bgCard,
     borderRadius: C.radius,
     padding: 16,
     flex: 1,
-    minWidth: 140,
+    ...C.shadow,
+  },
+  dot: {
+    width: 28,
+    height: 28,
+    borderRadius: 8,
+    marginBottom: 10,
+    opacity: 0.15,
   },
   label: {
-    color: 'rgba(255,255,255,0.75)',
+    color: C.textMuted,
     fontSize: 11,
     fontWeight: '600',
     textTransform: 'uppercase',
-    letterSpacing: 0.8,
-    marginBottom: 6,
+    letterSpacing: 0.6,
+    marginBottom: 4,
   },
   value: {
-    color: '#fff',
-    fontSize: 22,
+    fontSize: 20,
     fontWeight: '800',
     letterSpacing: -0.5,
   },
   sub: {
-    color: 'rgba(255,255,255,0.65)',
+    color: C.textMuted,
     fontSize: 12,
-    marginTop: 4,
+    marginTop: 3,
   },
 });

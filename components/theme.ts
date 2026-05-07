@@ -1,31 +1,69 @@
+// Clean Professional theme – no gradients, no glassmorphism
 export const C = {
-  bg: '#0a0a1a',
-  bg2: '#12102a',
-  bg3: '#1e1a3a',
-  card: 'rgba(255,255,255,0.07)',
-  cardBorder: 'rgba(255,255,255,0.12)',
-  primary: ['#667eea', '#764ba2'] as [string, string],
-  accent: ['#f093fb', '#f5576c'] as [string, string],
-  success: ['#43e97b', '#38f9d7'] as [string, string],
-  warning: ['#f7971e', '#ffd200'] as [string, string],
-  danger: ['#f64f59', '#c0392b'] as [string, string],
-  info: ['#4facfe', '#00f2fe'] as [string, string],
-  text: '#ffffff',
-  textSec: 'rgba(255,255,255,0.65)',
-  textMuted: 'rgba(255,255,255,0.35)',
-  border: 'rgba(255,255,255,0.1)',
-  inputBg: 'rgba(255,255,255,0.06)',
-  radius: 16,
+  // Backgrounds
+  bg: '#f1f5f9',
+  bgCard: '#ffffff',
+  bgInput: '#f8fafc',
+  bgMuted: '#f1f5f9',
+
+  // Primary (blue)
+  primary: '#2563eb',
+  primaryLight: '#eff6ff',
+  primaryDark: '#1d4ed8',
+
+  // Semantic
+  success: '#059669',
+  successLight: '#ecfdf5',
+  warning: '#d97706',
+  warningLight: '#fffbeb',
+  danger: '#dc2626',
+  dangerLight: '#fef2f2',
+  info: '#0891b2',
+  infoLight: '#ecfeff',
+
+  // Receipt accent
+  receipt: '#7c3aed',
+  receiptLight: '#f5f3ff',
+
+  // Text
+  text: '#0f172a',
+  textSec: '#475569',
+  textMuted: '#94a3b8',
+  textInverse: '#ffffff',
+
+  // Border / divider
+  border: '#e2e8f0',
+  borderFocus: '#2563eb',
+
+  // Radius
+  radius: 14,
   radiusSm: 10,
-  radiusLg: 24,
+  radiusLg: 20,
+  radiusFull: 999,
+
+  // Shadow
+  shadow: {
+    shadowColor: '#0f172a',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.06,
+    shadowRadius: 8,
+    elevation: 3,
+  },
+  shadowSm: {
+    shadowColor: '#0f172a',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.04,
+    shadowRadius: 4,
+    elevation: 2,
+  },
 };
 
-export const STATUS_COLORS: Record<string, [string, string]> = {
-  draft:     ['#888', '#aaa'],
-  sent:      ['#4facfe', '#00f2fe'],
-  paid:      ['#43e97b', '#38f9d7'],
-  overdue:   ['#f64f59', '#c0392b'],
-  cancelled: ['#555', '#777'],
+export const STATUS_COLORS: Record<string, { bg: string; text: string; border: string }> = {
+  draft:     { bg: '#f1f5f9', text: '#475569', border: '#cbd5e1' },
+  sent:      { bg: '#ecfeff', text: '#0e7490', border: '#a5f3fc' },
+  paid:      { bg: '#ecfdf5', text: '#047857', border: '#6ee7b7' },
+  overdue:   { bg: '#fef2f2', text: '#b91c1c', border: '#fca5a5' },
+  cancelled: { bg: '#f8fafc', text: '#94a3b8', border: '#e2e8f0' },
 };
 
 export const STATUS_LABELS: Record<string, string> = {

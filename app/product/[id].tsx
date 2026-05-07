@@ -89,7 +89,7 @@ export default function ProductDetailScreen() {
               />
             </TouchableOpacity>
             <TouchableOpacity onPress={confirmDelete}>
-              <Ionicons name="trash-outline" size={20} color={C.danger[0]} />
+              <Ionicons name="trash-outline" size={20} color={C.danger} />
             </TouchableOpacity>
           </View>
         </View>
@@ -153,7 +153,7 @@ export default function ProductDetailScreen() {
           <LiquidButton
             label="Uložit změny"
             onPress={handleSave}
-            colors={C.success}
+            color={C.success}
             size="lg"
             style={{ marginTop: 20, marginBottom: 40 }}
           />
@@ -180,13 +180,13 @@ const styles = StyleSheet.create({
   row2: { flexDirection: 'row', gap: 10 },
   unitRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 4 },
   unitBtn: { paddingHorizontal: 12, paddingVertical: 6, borderRadius: 20, borderWidth: 1, borderColor: C.border },
-  unitBtnActive: { borderColor: C.success[0], backgroundColor: 'rgba(67,233,123,0.1)' },
+  unitBtnActive: { borderColor: C.success, backgroundColor: 'rgba(67,233,123,0.1)' },
   unitText: { color: C.textMuted, fontSize: 12, fontWeight: '600' },
-  unitTextActive: { color: C.success[0] },
+  unitTextActive: { color: C.success },
   vatLabel: { color: C.textSec, fontSize: 12, fontWeight: '600', textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 10 },
   vatRow: { flexDirection: 'row', gap: 8 },
   vatBtn: { flex: 1, paddingVertical: 10, borderRadius: C.radiusSm, borderWidth: 1, borderColor: C.border, alignItems: 'center' },
-  vatBtnActive: { borderColor: C.primary[0], backgroundColor: 'rgba(102,126,234,0.15)' },
+  vatBtnActive: { borderColor: C.primary, backgroundColor: 'rgba(102,126,234,0.15)' },
   vatBtnText: { color: C.textMuted, fontSize: 14, fontWeight: '600' },
-  vatBtnTextActive: { color: C.primary[0] },
+  vatBtnTextActive: { color: C.primary },
 });

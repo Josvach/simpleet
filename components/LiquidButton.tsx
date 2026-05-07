@@ -6,45 +6,72 @@ import {
   ViewStyle,
   TextStyle,
   ActivityIndicator,
+  View,
 } from 'react-native';
-import { LinearGradient } from 'expo-linear-gradient';
+import * as Haptics from 'expo-haptics';
 import { C } from './theme';
 
 interface Props {
   label: string;
   onPress: () => void;
-  colors?: [string, string];
+  color?: string;
   style?: ViewStyle;
   textStyle?: TextStyle;
   disabled?: boolean;
   loading?: boolean;
   size?: 'sm' | 'md' | 'lg';
-  variant?: 'filled' | 'outline' | 'ghost';
+  variant?: 'filled' | 'outline' | 'ghost' | 'danger';
+  icon?: React.ReactNode;
 }
 
 export default function LiquidButton({
   label,
   onPress,
-  colors = C.primary,
+  color,
   style,
   textStyle,
   disabled,
   loading,
   size = 'md',
   variant = 'filled',
+  icon,
 }: Props) {
-  const height = size === 'sm' ? 36 : size === 'lg' ? 56 : 48;
-  const fontSize = size === 'sm' ? 13 : size === 'lg' ? 17 : 15;
+  const height = size === 'sm' ? 38 : size === 'lg' ? 54 : 48;
+  const fontSize = size === 'sm' ? 13 : size === 'lg' ? 16 : 15;
+
+  const primaryColor = color ?? C.primary;
+
+  async function handlePress() {
+    await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+    onPress();
+  }
+
+  if (variant === 'danger') {
+    return (
+      <TouchableOpacity
+        onPress={handlePress}
+        disabled={disabled || loading}
+        style={[styles.filled, { height, backgroundColor: C.danger }, style]}
+        activeOpacity={0.8}
+      >
+        {icon}
+        {loading
+          ? <ActivityIndicator color="#fff" />
+          : <Text style={[styles.filledText, { fontSize }, textStyle]}>{label}</Text>}
+      </TouchableOpacity>
+    );
+  }
 
   if (variant === 'outline') {
     return (
       <TouchableOpacity
-        onPress={onPress}
+        onPress={handlePress}
         disabled={disabled || loading}
-        style={[styles.outline, { height, borderColor: colors[0] }, style]}
+        style={[styles.outline, { height, borderColor: primaryColor }, style]}
         activeOpacity={0.7}
       >
-        <Text style={[styles.outlineText, { color: colors[0], fontSize }, textStyle]}>
+        {icon}
+        <Text style={[styles.outlineText, { color: primaryColor, fontSize }, textStyle]}>
           {loading ? '...' : label}
         </Text>
       </TouchableOpacity>
@@ -54,12 +81,13 @@ export default function LiquidButton({
   if (variant === 'ghost') {
     return (
       <TouchableOpacity
-        onPress={onPress}
+        onPress={handlePress}
         disabled={disabled || loading}
         style={[styles.ghost, { height }, style]}
         activeOpacity={0.6}
       >
-        <Text style={[styles.ghostText, { color: colors[0], fontSize }, textStyle]}>
+        {icon}
+        <Text style={[styles.ghostText, { color: primaryColor, fontSize }, textStyle]}>
           {loading ? '...' : label}
         </Text>
       </TouchableOpacity>
@@ -68,44 +96,44 @@ export default function LiquidButton({
 
   return (
     <TouchableOpacity
-      onPress={onPress}
+      onPress={handlePress}
       disabled={disabled || loading}
-      activeOpacity={0.8}
-      style={style}
+      activeOpacity={0.85}
+      style={[
+        styles.filled,
+        { height, backgroundColor: disabled ? C.textMuted : primaryColor },
+        style,
+      ]}
     >
-      <LinearGradient
-        colors={disabled ? ['#444', '#555'] : colors}
-        start={{ x: 0, y: 0 }}
-        end={{ x: 1, y: 0 }}
-        style={[styles.btn, { height }]}
-      >
-        {loading ? (
-          <ActivityIndicator color="#fff" />
-        ) : (
-          <Text style={[styles.label, { fontSize }, textStyle]}>{label}</Text>
-        )}
-      </LinearGradient>
+      {icon}
+      {loading
+        ? <ActivityIndicator color="#fff" />
+        : <Text style={[styles.filledText, { fontSize }, textStyle]}>{label}</Text>}
     </TouchableOpacity>
   );
 }
 
 const styles = StyleSheet.create({
-  btn: {
+  filled: {
     borderRadius: C.radius,
     alignItems: 'center',
     justifyContent: 'center',
+    flexDirection: 'row',
+    gap: 8,
     paddingHorizontal: 20,
   },
-  label: {
+  filledText: {
     color: '#fff',
     fontWeight: '700',
-    letterSpacing: 0.3,
+    letterSpacing: 0.2,
   },
   outline: {
     borderWidth: 1.5,
     borderRadius: C.radius,
     alignItems: 'center',
     justifyContent: 'center',
+    flexDirection: 'row',
+    gap: 8,
     paddingHorizontal: 20,
   },
   outlineText: {
@@ -114,7 +142,9 @@ const styles = StyleSheet.create({
   ghost: {
     alignItems: 'center',
     justifyContent: 'center',
-    paddingHorizontal: 16,
+    flexDirection: 'row',
+    gap: 6,
+    paddingHorizontal: 12,
   },
   ghostText: {
     fontWeight: '600',

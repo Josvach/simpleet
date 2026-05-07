@@ -11,7 +11,7 @@ import {
 } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
-import { LinearGradient } from 'expo-linear-gradient';
+
 import GradientBackground from '../../components/GradientBackground';
 import GlassCard from '../../components/GlassCard';
 import { C } from '../../components/theme';
@@ -47,9 +47,9 @@ export default function CatalogScreen() {
       >
         <GlassCard style={styles.card}>
           <View style={styles.cardRow}>
-            <LinearGradient colors={C.success} style={styles.iconBox}>
+            <View style={[styles.iconBox, { backgroundColor: C.success }]}>
               <Ionicons name="cube-outline" size={20} color="#fff" />
-            </LinearGradient>
+            </View>
             <View style={styles.cardInfo}>
               <Text style={styles.productName}>{product.name}</Text>
               <Text style={styles.productSub}>
@@ -68,7 +68,7 @@ export default function CatalogScreen() {
                 />
               </TouchableOpacity>
               <TouchableOpacity onPress={() => confirmDelete(product.id, product.name)}>
-                <Ionicons name="trash-outline" size={16} color={C.danger[0]} />
+                <Ionicons name="trash-outline" size={16} color={C.danger} />
               </TouchableOpacity>
             </View>
           </View>
@@ -83,9 +83,9 @@ export default function CatalogScreen() {
         <View style={styles.topBar}>
           <Text style={styles.title}>Katalog</Text>
           <TouchableOpacity onPress={() => router.push('/product/new')} style={styles.addBtn}>
-            <LinearGradient colors={C.success} style={styles.addGradient}>
+            <View style={[styles.addGradient, { backgroundColor: C.success }]}>
               <Ionicons name="add" size={24} color="#fff" />
-            </LinearGradient>
+            </View>
           </TouchableOpacity>
         </View>
 
@@ -148,7 +148,7 @@ const styles = StyleSheet.create({
   searchRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: C.inputBg,
+    backgroundColor: C.bgInput,
     borderWidth: 1,
     borderColor: C.border,
     borderRadius: C.radiusSm,

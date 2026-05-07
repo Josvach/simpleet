@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, View, ViewStyle } from 'react-native';
+import { View, ViewStyle, StyleSheet } from 'react-native';
 import { C } from './theme';
 
 interface Props {
@@ -18,13 +18,10 @@ export default function GlassCard({ children, style, noPadding }: Props) {
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: C.card,
-    borderWidth: 1,
-    borderColor: C.cardBorder,
+    backgroundColor: C.bgCard,
     borderRadius: C.radius,
     padding: 16,
+    ...C.shadow,
   },
-  noPad: {
-    padding: 0,
-  },
+  noPad: { padding: 0 },
 });

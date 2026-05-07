@@ -109,7 +109,7 @@ export default function SettingsScreen() {
               <Switch
                 value={form.vatPayer}
                 onValueChange={(v) => set('vatPayer', v)}
-                trackColor={{ true: C.primary[0], false: C.border }}
+                trackColor={{ true: C.primary, false: C.border }}
                 thumbColor="#fff"
               />
             </View>
@@ -251,7 +251,7 @@ export default function SettingsScreen() {
               <Switch
                 value={form.numberYear}
                 onValueChange={(v) => set('numberYear', v)}
-                trackColor={{ true: C.primary[0], false: C.border }}
+                trackColor={{ true: C.primary, false: C.border }}
                 thumbColor="#fff"
               />
             </View>
@@ -287,7 +287,7 @@ export default function SettingsScreen() {
               <Switch
                 value={form.eetEnabled}
                 onValueChange={(v) => set('eetEnabled', v)}
-                trackColor={{ true: C.primary[0], false: C.border }}
+                trackColor={{ true: C.primary, false: C.border }}
                 thumbColor="#fff"
               />
             </View>
@@ -297,7 +297,7 @@ export default function SettingsScreen() {
           <LiquidButton
             label="Uložit nastavení"
             onPress={handleSave}
-            colors={dirty ? C.primary : ['#444', '#666']}
+            color={dirty ? C.primary : '#64748b'}
             style={styles.saveBtn}
             size="lg"
           />
@@ -318,7 +318,7 @@ const styles = StyleSheet.create({
     width: 64,
     height: 64,
     borderRadius: 14,
-    backgroundColor: C.inputBg,
+    backgroundColor: C.bgInput,
     borderWidth: 1,
     borderColor: C.border,
     alignItems: 'center',

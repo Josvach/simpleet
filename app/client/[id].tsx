@@ -110,7 +110,7 @@ export default function ClientDetailScreen() {
               <Ionicons name={editing ? 'close' : 'pencil-outline'} size={20} color={C.primary[0]} />
             </TouchableOpacity>
             <TouchableOpacity onPress={confirmDelete} style={styles.headerBtn}>
-              <Ionicons name="trash-outline" size={20} color={C.danger[0]} />
+              <Ionicons name="trash-outline" size={20} color={C.danger} />
             </TouchableOpacity>
           </View>
         </View>
@@ -130,7 +130,7 @@ export default function ClientDetailScreen() {
                     containerStyle={{ flex: 1 }}
                   />
                   <TouchableOpacity style={styles.aresBtn} onPress={lookupAres} disabled={aresLoading}>
-                    <View style={[styles.aresBtnInner, { backgroundColor: C.info[0] }]}>
+                    <View style={[styles.aresBtnInner, { backgroundColor: C.info }]}>
                       <Text style={styles.aresBtnText}>{aresLoading ? '...' : 'ARES'}</Text>
                     </View>
                   </TouchableOpacity>
@@ -144,7 +144,7 @@ export default function ClientDetailScreen() {
                 <InputField label="Email" value={form.email ?? ''} onChangeText={(v) => set('email', v)} keyboardType="email-address" autoCapitalize="none" />
                 <InputField label="Telefon" value={form.phone ?? ''} onChangeText={(v) => set('phone', v)} keyboardType="phone-pad" />
               </GlassCard>
-              <LiquidButton label="Uložit" onPress={handleSave} colors={C.primary} size="lg" style={{ marginBottom: 16 }} />
+              <LiquidButton label="Uložit" onPress={handleSave} color={C.primary} size="lg" style={{ marginBottom: 16 }} />
             </>
           ) : (
             <GlassCard style={{ marginBottom: 16 }}>
@@ -167,7 +167,7 @@ export default function ClientDetailScreen() {
                 params: { type: 'invoice', clientId: cli.id },
               })
             }
-            colors={C.primary}
+            color={C.primary}
             variant="outline"
             style={{ marginBottom: 20 }}
           />
@@ -200,9 +200,9 @@ function InfoRow({ label, value }: { label: string; value: string }) {
 }
 
 const infoStyles = StyleSheet.create({
-  row: { flexDirection: 'row', justifyContent: 'space-between', paddingVertical: 8, borderBottomWidth: 1, borderBottomColor: 'rgba(255,255,255,0.06)' },
-  label: { color: 'rgba(255,255,255,0.5)', fontSize: 13 },
-  value: { color: '#fff', fontSize: 13, fontWeight: '500', maxWidth: '60%', textAlign: 'right' },
+  row: { flexDirection: 'row', justifyContent: 'space-between', paddingVertical: 8, borderBottomWidth: 1, borderBottomColor: C.border },
+  label: { color: C.textMuted, fontSize: 13 },
+  value: { color: C.text, fontSize: 13, fontWeight: '500', maxWidth: '60%', textAlign: 'right' },
 });
 
 const styles = StyleSheet.create({
@@ -217,7 +217,7 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   backBtn: { width: 36, height: 36, alignItems: 'center', justifyContent: 'center' },
-  title: { flex: 1, color: 'rgba(255,255,255,1)', fontSize: 18, fontWeight: '800' },
+  title: { flex: 1, color: C.text, fontSize: 18, fontWeight: '800' },
   headerActions: { flexDirection: 'row', gap: 4 },
   headerBtn: { width: 36, height: 36, alignItems: 'center', justifyContent: 'center' },
   scroll: { paddingHorizontal: 20, paddingBottom: 60 },

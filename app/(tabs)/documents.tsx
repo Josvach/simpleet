@@ -10,7 +10,7 @@ import {
 } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
-import { LinearGradient } from 'expo-linear-gradient';
+
 import GradientBackground from '../../components/GradientBackground';
 import DocumentItem from '../../components/DocumentItem';
 import { C, STATUS_LABELS } from '../../components/theme';
@@ -56,9 +56,9 @@ export default function DocumentsScreen() {
             onPress={() => router.push('/document/new')}
             style={styles.addBtn}
           >
-            <LinearGradient colors={C.primary} style={styles.addGradient}>
+            <View style={[styles.addGradient, { backgroundColor: C.primary }]}>
               <Ionicons name="add" size={24} color="#fff" />
-            </LinearGradient>
+            </View>
           </TouchableOpacity>
         </View>
 
@@ -152,7 +152,7 @@ const styles = StyleSheet.create({
   searchRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: C.inputBg,
+    backgroundColor: C.bgInput,
     borderWidth: 1,
     borderColor: C.border,
     borderRadius: C.radiusSm,
@@ -171,7 +171,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: C.border,
   },
-  typeBtnActive: { backgroundColor: C.primary[0], borderColor: C.primary[0] },
+  typeBtnActive: { backgroundColor: C.primary, borderColor: C.primary },
   typeBtnText: { color: C.textSec, fontSize: 13, fontWeight: '600' },
   typeBtnTextActive: { color: '#fff' },
   filterScroll: { paddingLeft: 20, marginBottom: 8 },
@@ -180,13 +180,13 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 5,
     borderRadius: 20,
-    backgroundColor: C.card,
+    backgroundColor: C.bgCard,
     borderWidth: 1,
     borderColor: C.border,
   },
-  filterBtnActive: { borderColor: C.primary[0] },
+  filterBtnActive: { borderColor: C.primary },
   filterText: { color: C.textMuted, fontSize: 12, fontWeight: '600' },
-  filterTextActive: { color: C.primary[0] },
+  filterTextActive: { color: C.primary },
   list: { flex: 1 },
   listContent: { paddingHorizontal: 20, paddingBottom: 40 },
   empty: { alignItems: 'center', paddingTop: 60, gap: 12 },

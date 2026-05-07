@@ -11,7 +11,7 @@ import {
 } from 'react-native';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
-import { LinearGradient } from 'expo-linear-gradient';
+
 import * as Print from 'expo-print';
 import * as Sharing from 'expo-sharing';
 import GradientBackground from '../../components/GradientBackground';
@@ -48,9 +48,9 @@ export default function DocumentDetailScreen() {
   }
 
   const inv = invoice; // narrowed type: Invoice (not undefined)
-  const statusColors = STATUS_COLORS[inv.status] ?? C.primary;
+  const sc = STATUS_COLORS[inv.status] ?? STATUS_COLORS['draft'];
   const isReceipt = inv.type === 'receipt';
-  const gradColors = isReceipt ? C.accent : C.primary;
+  const gradColor = isReceipt ? C.receipt : C.primary;
 
   async function exportPdf() {
     setPdfLoading(true);
@@ -110,12 +110,12 @@ export default function DocumentDetailScreen() {
           </TouchableOpacity>
           <View style={styles.headerCenter}>
             <Text style={styles.docNumber}>{inv.number}</Text>
-            <LinearGradient colors={statusColors} style={styles.statusBadge}>
-              <Text style={styles.statusText}>{STATUS_LABELS[inv.status]}</Text>
-            </LinearGradient>
+            <View style={[styles.statusBadge, { backgroundColor: sc.bg, borderColor: sc.border, borderWidth: 1 }]}>
+              <Text style={[styles.statusText, { color: sc.text }]}>{STATUS_LABELS[inv.status]}</Text>
+            </View>
           </View>
           <TouchableOpacity onPress={confirmDelete} style={styles.deleteBtn}>
-            <Ionicons name="trash-outline" size={20} color={C.danger[0]} />
+            <Ionicons name="trash-outline" size={20} color={C.danger} />
           </TouchableOpacity>
         </View>
 
@@ -125,14 +125,14 @@ export default function DocumentDetailScreen() {
             <LiquidButton
               label="PDF"
               onPress={exportPdf}
-              colors={gradColors}
+              color={gradColor}
               loading={pdfLoading}
               style={{ flex: 1 }}
             />
             <LiquidButton
               label="Tisk"
               onPress={printDoc}
-              colors={C.info}
+              color={C.info}
               style={{ flex: 1 }}
             />
           </View>
@@ -141,38 +141,44 @@ export default function DocumentDetailScreen() {
           <GlassCard style={styles.statusCard}>
             <Text style={styles.sectionLabel}>Změna stavu</Text>
             <View style={styles.statusFlow}>
-              {STATUS_FLOW.map((s) => (
-                <TouchableOpacity
-                  key={s}
-                  onPress={() => setStatus(s)}
-                  style={styles.statusFlowBtn}
-                >
-                  <LinearGradient
-                    colors={inv.status === s ? STATUS_COLORS[s] : ['#333', '#444']}
-                    style={styles.statusFlowGrad}
+              {STATUS_FLOW.map((s) => {
+                const active = inv.status === s;
+                const flowColor = active ? STATUS_COLORS[s].bg : C.bgMuted;
+                const flowTextColor = active ? STATUS_COLORS[s].text : C.textMuted;
+                return (
+                  <TouchableOpacity
+                    key={s}
+                    onPress={() => setStatus(s)}
+                    style={styles.statusFlowBtn}
                   >
-                    <Ionicons
-                      name={
-                        s === 'draft' ? 'create-outline' : s === 'sent' ? 'send-outline' : 'checkmark-circle-outline'
-                      }
-                      size={16}
-                      color="#fff"
-                    />
-                    <Text style={styles.statusFlowText}>{STATUS_LABELS[s]}</Text>
-                  </LinearGradient>
-                </TouchableOpacity>
-              ))}
+                    <View style={[styles.statusFlowGrad, { backgroundColor: flowColor, borderWidth: 1, borderColor: active ? STATUS_COLORS[s].border : C.border }]}>
+                      <Ionicons
+                        name={
+                          s === 'draft' ? 'create-outline' : s === 'sent' ? 'send-outline' : 'checkmark-circle-outline'
+                        }
+                        size={16}
+                        color={flowTextColor}
+                      />
+                      <Text style={[styles.statusFlowText, { color: flowTextColor }]}>{STATUS_LABELS[s]}</Text>
+                    </View>
+                  </TouchableOpacity>
+                );
+              })}
               <TouchableOpacity
                 onPress={() => setStatus('overdue')}
                 style={styles.statusFlowBtn}
               >
-                <LinearGradient
-                  colors={inv.status === 'overdue' ? C.danger : ['#333', '#444']}
-                  style={styles.statusFlowGrad}
-                >
-                  <Ionicons name="alert-circle-outline" size={16} color="#fff" />
-                  <Text style={styles.statusFlowText}>Po spl.</Text>
-                </LinearGradient>
+                {(() => {
+                  const active = inv.status === 'overdue';
+                  const flowColor = active ? STATUS_COLORS['overdue'].bg : C.bgMuted;
+                  const flowTextColor = active ? STATUS_COLORS['overdue'].text : C.textMuted;
+                  return (
+                    <View style={[styles.statusFlowGrad, { backgroundColor: flowColor, borderWidth: 1, borderColor: active ? STATUS_COLORS['overdue'].border : C.border }]}>
+                      <Ionicons name="alert-circle-outline" size={16} color={flowTextColor} />
+                      <Text style={[styles.statusFlowText, { color: flowTextColor }]}>Po spl.</Text>
+                    </View>
+                  );
+                })()}
               </TouchableOpacity>
             </View>
           </GlassCard>
@@ -205,7 +211,7 @@ export default function DocumentDetailScreen() {
               {!isReceipt && (
                 <View style={styles.metaItem}>
                   <Text style={styles.metaLabel}>Splatnost</Text>
-                  <Text style={[styles.metaValue, inv.status === 'overdue' && { color: C.danger[0] }]}>
+                  <Text style={[styles.metaValue, inv.status === 'overdue' && { color: C.danger }]}>
                     {formatDate(inv.dueDate)}
                   </Text>
                 </View>
@@ -263,9 +269,9 @@ export default function DocumentDetailScreen() {
             )}
             <View style={[styles.totalRow, styles.grandTotal]}>
               <Text style={styles.grandLabel}>Celkem k úhradě</Text>
-              <LinearGradient colors={gradColors} style={styles.grandBadge}>
+              <View style={[styles.grandBadge, { backgroundColor: gradColor }]}>
                 <Text style={styles.grandValue}>{formatCurrency(inv.total)}</Text>
-              </LinearGradient>
+              </View>
             </View>
           </GlassCard>
 
@@ -310,7 +316,7 @@ const styles = StyleSheet.create({
   headerCenter: { flex: 1, alignItems: 'center', gap: 4 },
   docNumber: { color: C.text, fontSize: 18, fontWeight: '800' },
   statusBadge: { borderRadius: 20, paddingHorizontal: 10, paddingVertical: 3 },
-  statusText: { color: '#fff', fontSize: 11, fontWeight: '700' },
+  statusText: { fontSize: 11, fontWeight: '700' },
   deleteBtn: { width: 36, height: 36, alignItems: 'center', justifyContent: 'center' },
   scroll: { padding: 16, paddingBottom: 60 },
   actions: { flexDirection: 'row', gap: 10, marginBottom: 16 },
@@ -319,7 +325,7 @@ const styles = StyleSheet.create({
   statusFlow: { flexDirection: 'row', gap: 8 },
   statusFlowBtn: { flex: 1 },
   statusFlowGrad: { borderRadius: C.radiusSm, padding: 8, alignItems: 'center', gap: 4 },
-  statusFlowText: { color: '#fff', fontSize: 10, fontWeight: '700' },
+  statusFlowText: { fontSize: 10, fontWeight: '700' },
   row2: { flexDirection: 'row', gap: 10, marginBottom: 10 },
   partyLabel: { color: C.textMuted, fontSize: 10, fontWeight: '700', textTransform: 'uppercase', letterSpacing: 0.8, marginBottom: 6 },
   partyName: { color: C.text, fontSize: 13, fontWeight: '700', marginBottom: 3 },

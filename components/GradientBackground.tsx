@@ -1,6 +1,5 @@
 import React from 'react';
-import { StyleSheet, View, ViewStyle } from 'react-native';
-import { LinearGradient } from 'expo-linear-gradient';
+import { View, ViewStyle, StyleSheet } from 'react-native';
 import { C } from './theme';
 
 interface Props {
@@ -9,19 +8,12 @@ interface Props {
 }
 
 export default function GradientBackground({ children, style }: Props) {
-  return (
-    <LinearGradient
-      colors={[C.bg, C.bg2, C.bg3]}
-      locations={[0, 0.5, 1]}
-      style={[styles.root, style]}
-    >
-      {children}
-    </LinearGradient>
-  );
+  return <View style={[styles.root, style]}>{children}</View>;
 }
 
 const styles = StyleSheet.create({
   root: {
     flex: 1,
+    backgroundColor: C.bg,
   },
 });

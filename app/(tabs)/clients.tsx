@@ -11,7 +11,7 @@ import {
 } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
-import { LinearGradient } from 'expo-linear-gradient';
+
 import GradientBackground from '../../components/GradientBackground';
 import GlassCard from '../../components/GlassCard';
 import { C } from '../../components/theme';
@@ -49,9 +49,9 @@ export default function ClientsScreen() {
         <View style={styles.topBar}>
           <Text style={styles.title}>Klienti</Text>
           <TouchableOpacity onPress={() => router.push('/client/new')} style={styles.addBtn}>
-            <LinearGradient colors={C.primary} style={styles.addGradient}>
+            <View style={[styles.addGradient, { backgroundColor: C.primary }]}>
               <Ionicons name="add" size={24} color="#fff" />
-            </LinearGradient>
+            </View>
           </TouchableOpacity>
         </View>
 
@@ -86,11 +86,11 @@ export default function ClientsScreen() {
               >
                 <GlassCard style={styles.card}>
                   <View style={styles.cardRow}>
-                    <LinearGradient colors={C.info} style={styles.avatar}>
+                    <View style={[styles.avatar, { backgroundColor: C.info }]}>
                       <Text style={styles.avatarText}>
                         {client.name.charAt(0).toUpperCase()}
                       </Text>
-                    </LinearGradient>
+                    </View>
                     <View style={styles.cardInfo}>
                       <Text style={styles.clientName}>{client.name}</Text>
                       {client.ico ? (
@@ -108,7 +108,7 @@ export default function ClientsScreen() {
                         onPress={() => confirmDelete(client.id, client.name)}
                         style={styles.deleteBtn}
                       >
-                        <Ionicons name="trash-outline" size={16} color={C.danger[0]} />
+                        <Ionicons name="trash-outline" size={16} color={C.danger} />
                       </TouchableOpacity>
                     </View>
                   </View>
@@ -138,7 +138,7 @@ const styles = StyleSheet.create({
   searchRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: C.inputBg,
+    backgroundColor: C.bgInput,
     borderWidth: 1,
     borderColor: C.border,
     borderRadius: C.radiusSm,

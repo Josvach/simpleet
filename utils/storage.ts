@@ -5,6 +5,7 @@ const KEYS = {
   CLIENTS: 'simpleet_clients',
   PRODUCTS: 'simpleet_products',
   SETTINGS: 'simpleet_settings',
+  ONBOARDING: 'simpleet_onboarding',
 };
 
 async function load<T>(key: string): Promise<T | null> {
@@ -25,4 +26,6 @@ export const Storage = {
   saveProducts: (data: any[]) => save(KEYS.PRODUCTS, data),
   loadSettings: () => load<any>(KEYS.SETTINGS),
   saveSettings: (data: any) => save(KEYS.SETTINGS, data),
+  loadOnboarding: () => load<boolean>(KEYS.ONBOARDING),
+  saveOnboarding: (v: boolean) => save(KEYS.ONBOARDING, v),
 };

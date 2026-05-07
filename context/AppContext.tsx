@@ -22,6 +22,8 @@ interface AppContextType {
   products: Product[];
   settings: CompanySettings;
   loaded: boolean;
+  onboardingComplete: boolean;
+  completeOnboarding: () => void;
   // Invoices
   addInvoice: (data: Omit<Invoice, 'id' | 'createdAt' | 'updatedAt' | 'number' | 'subtotal' | 'vatBreakdowns' | 'vatTotal' | 'total'>) => Invoice;
   updateInvoice: (id: string, data: Partial<Invoice>) => void;
@@ -46,16 +48,19 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [products, setProducts] = useState<Product[]>([]);
   const [settings, setSettings] = useState<CompanySettings>(DEFAULT_SETTINGS);
   const [loaded, setLoaded] = useState(false);
+  const [onboardingComplete, setOnboardingComplete] = useState(false);
 
   useEffect(() => {
     async function init() {
-      const [inv, cli, prod, set] = await Promise.all([
+      const [inv, cli, prod, set, onb] = await Promise.all([
         Storage.loadInvoices(),
         Storage.loadClients(),
         Storage.loadProducts(),
         Storage.loadSettings(),
+        Storage.loadOnboarding(),
       ]);
       if (inv) setInvoices(inv);
+      if (onb) setOnboardingComplete(true);
       if (cli) setClients(cli);
       if (prod) setProducts(prod);
       if (set) setSettings({ ...DEFAULT_SETTINGS, ...set });
@@ -195,10 +200,16 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     Storage.saveSettings(data);
   }, []);
 
+  const completeOnboarding = useCallback(() => {
+    setOnboardingComplete(true);
+    Storage.saveOnboarding(true);
+  }, []);
+
   return (
     <AppContext.Provider
       value={{
         invoices, clients, products, settings, loaded,
+        onboardingComplete, completeOnboarding,
         addInvoice, updateInvoice, deleteInvoice,
         addClient, updateClient, deleteClient,
         addProduct, updateProduct, deleteProduct,

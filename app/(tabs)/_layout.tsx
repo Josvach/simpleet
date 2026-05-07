@@ -5,33 +5,16 @@ import { C } from '../../components/theme';
 
 type IoniconsName = React.ComponentProps<typeof Ionicons>['name'];
 
-function TabIcon({
-  name,
-  color,
-  focused,
-}: {
-  name: IoniconsName;
-  color: string;
-  focused: boolean;
-}) {
-  return (
-    <View style={[styles.iconWrap, focused && styles.iconActive]}>
-      <Ionicons name={name} size={22} color={color} />
-    </View>
-  );
-}
-
 export default function TabLayout() {
   return (
     <Tabs
       screenOptions={{
         headerShown: false,
         tabBarStyle: styles.tabBar,
-        tabBarActiveTintColor: '#667eea',
-        tabBarInactiveTintColor: 'rgba(255,255,255,0.4)',
+        tabBarActiveTintColor: C.primary,
+        tabBarInactiveTintColor: C.textMuted,
         tabBarShowLabel: true,
         tabBarLabelStyle: styles.tabLabel,
-        tabBarBackground: () => <View style={styles.tabBg} />,
       }}
     >
       <Tabs.Screen
@@ -39,7 +22,7 @@ export default function TabLayout() {
         options={{
           title: 'Přehled',
           tabBarIcon: ({ color, focused }) => (
-            <TabIcon name="home-outline" color={color} focused={focused} />
+            <Ionicons name={focused ? 'home' : 'home-outline'} size={22} color={color} />
           ),
         }}
       />
@@ -48,7 +31,7 @@ export default function TabLayout() {
         options={{
           title: 'Doklady',
           tabBarIcon: ({ color, focused }) => (
-            <TabIcon name="document-text-outline" color={color} focused={focused} />
+            <Ionicons name={focused ? 'document-text' : 'document-text-outline'} size={22} color={color} />
           ),
         }}
       />
@@ -57,7 +40,7 @@ export default function TabLayout() {
         options={{
           title: 'Klienti',
           tabBarIcon: ({ color, focused }) => (
-            <TabIcon name="people-outline" color={color} focused={focused} />
+            <Ionicons name={focused ? 'people' : 'people-outline'} size={22} color={color} />
           ),
         }}
       />
@@ -66,7 +49,7 @@ export default function TabLayout() {
         options={{
           title: 'Katalog',
           tabBarIcon: ({ color, focused }) => (
-            <TabIcon name="grid-outline" color={color} focused={focused} />
+            <Ionicons name={focused ? 'grid' : 'grid-outline'} size={22} color={color} />
           ),
         }}
       />
@@ -75,7 +58,7 @@ export default function TabLayout() {
         options={{
           title: 'Nastavení',
           tabBarIcon: ({ color, focused }) => (
-            <TabIcon name="settings-outline" color={color} focused={focused} />
+            <Ionicons name={focused ? 'settings' : 'settings-outline'} size={22} color={color} />
           ),
         }}
       />
@@ -87,27 +70,14 @@ const styles = StyleSheet.create({
   tabBar: {
     borderTopWidth: 1,
     borderTopColor: C.border,
-    backgroundColor: C.bg2,
+    backgroundColor: C.bgCard,
     height: 80,
     paddingBottom: 16,
     paddingTop: 8,
-  },
-  tabBg: {
-    flex: 1,
-    backgroundColor: C.bg2,
+    ...C.shadowSm,
   },
   tabLabel: {
-    fontSize: 10,
+    fontSize: 11,
     fontWeight: '600',
-  },
-  iconWrap: {
-    width: 40,
-    height: 32,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderRadius: 10,
-  },
-  iconActive: {
-    backgroundColor: 'rgba(102,126,234,0.15)',
   },
 });

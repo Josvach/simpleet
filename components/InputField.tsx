@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import {
   View,
   Text,
@@ -6,6 +6,7 @@ import {
   StyleSheet,
   TextInputProps,
   ViewStyle,
+  TouchableOpacity,
 } from 'react-native';
 import { C } from './theme';
 
@@ -15,6 +16,8 @@ interface Props extends TextInputProps {
   error?: string;
   containerStyle?: ViewStyle;
   suffix?: string;
+  prefix?: string;
+  rightAction?: { label: string; onPress: () => void; loading?: boolean };
 }
 
 export default function InputField({
@@ -23,19 +26,30 @@ export default function InputField({
   error,
   containerStyle,
   suffix,
+  prefix,
+  rightAction,
   ...props
 }: Props) {
   return (
     <View style={[styles.wrap, containerStyle]}>
       {label ? <Text style={styles.label}>{label}</Text> : null}
       <View style={[styles.inputRow, error ? styles.inputError : null]}>
+        {prefix ? <Text style={styles.prefix}>{prefix}</Text> : null}
         <TextInput
           {...props}
           style={[styles.input, props.style]}
           placeholderTextColor={C.textMuted}
-          selectionColor={C.primary[0]}
+          selectionColor={C.primary}
+          // Prevents iOS auto-zoom (requires 16px+ font size)
         />
         {suffix ? <Text style={styles.suffix}>{suffix}</Text> : null}
+        {rightAction ? (
+          <TouchableOpacity onPress={rightAction.onPress} style={styles.rightBtn}>
+            <Text style={styles.rightBtnText}>
+              {rightAction.loading ? '...' : rightAction.label}
+            </Text>
+          </TouchableOpacity>
+        ) : null}
       </View>
       {error ? <Text style={styles.error}>{error}</Text> : null}
       {hint && !error ? <Text style={styles.hint}>{hint}</Text> : null}
@@ -44,49 +58,64 @@ export default function InputField({
 }
 
 const styles = StyleSheet.create({
-  wrap: {
-    marginBottom: 14,
-  },
+  wrap: { marginBottom: 14 },
   label: {
     color: C.textSec,
-    fontSize: 12,
+    fontSize: 13,
     fontWeight: '600',
     marginBottom: 6,
-    textTransform: 'uppercase',
-    letterSpacing: 0.5,
   },
   inputRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: C.inputBg,
-    borderWidth: 1,
+    backgroundColor: C.bgInput,
+    borderWidth: 1.5,
     borderColor: C.border,
     borderRadius: C.radiusSm,
     paddingHorizontal: 14,
-    minHeight: 48,
+    minHeight: 50,
   },
   inputError: {
-    borderColor: C.danger[0],
+    borderColor: C.danger,
+    backgroundColor: C.dangerLight,
+  },
+  prefix: {
+    color: C.textMuted,
+    fontSize: 15,
+    marginRight: 6,
   },
   input: {
     flex: 1,
     color: C.text,
-    fontSize: 15,
-    paddingVertical: 10,
+    fontSize: 16,
+    paddingVertical: 12,
   },
   suffix: {
     color: C.textMuted,
     fontSize: 14,
     marginLeft: 6,
+    fontWeight: '500',
+  },
+  rightBtn: {
+    backgroundColor: C.primaryLight,
+    borderRadius: 6,
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+    marginLeft: 6,
+  },
+  rightBtnText: {
+    color: C.primary,
+    fontSize: 12,
+    fontWeight: '700',
   },
   error: {
-    color: C.danger[0],
-    fontSize: 11,
+    color: C.danger,
+    fontSize: 12,
     marginTop: 4,
   },
   hint: {
     color: C.textMuted,
-    fontSize: 11,
+    fontSize: 12,
     marginTop: 4,
   },
 });
